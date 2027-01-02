@@ -1,14 +1,16 @@
 class Solution {
     public int maxProfit(int[] arr, int fee) {
         int n = arr.length;
-          int buyNext = 0;
-       int sellNext = arr[n - 1] - fee;
-        for (int i = n - 2; i >= 0; i--) {
-            int buyCurr = Math.max(-arr[i] + sellNext, buyNext);
-            int sellCurr = Math.max((arr[i] - fee) + buyNext, sellNext);
-            sellNext = sellCurr;
-            buyNext = buyCurr;
-        } 
-        return buyNext;
+        int buy = arr[0] + fee;
+        int profit = 0;
+        for (int i = 0; i < n; i++) {
+            if (arr[i] + fee < buy) {
+                buy = arr[i] + fee;
+            } else if (arr[i] > buy) {
+                profit += arr[i] - buy;
+                buy = arr[i];
+            }
+        }
+        return profit;
     }
 }
